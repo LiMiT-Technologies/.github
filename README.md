@@ -11,6 +11,7 @@ LiMiT builds web applications, business software, online stores and data service
 | Understand LiMiT’s history and engineering work | [Company profile and 17 projects](profile/README.md) |
 | Explore web, commerce and automation services | [Services](https://www.limit.ro/servicii.htm) · [Applied AI](https://www.limit.ro/servicii-ai.html) |
 | Integrate company information | [JSON API](https://www.limit.ro/documentatie/api/) · [Markdown](https://www.limit.ro/documentatie/markdown/) · [MCP](https://www.limit.ro/documentatie/mcp/) |
+| Check exported pages for usability issues | [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) · [Romanian example](https://github.com/LiMiT-Technologies/html-preflight/blob/main/examples/ro.html) |
 | Check a public energy dataset | [Elek developer documentation](https://www.elek.ro/dezvoltatori/) |
 | Test an agent or compare two tool catalogues | [Agent integration lab](AGENT-LAB.md) · [Examples](examples/) |
 | Report a website problem privately | [Technical support](https://www.limit.ro/suport/incident/) |
