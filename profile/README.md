@@ -66,7 +66,7 @@ Our [project directory](https://www.limit.ro/en/ecosystem/) brings together 17 i
 
 **For contributors** · A useful contribution might be a Romanian translation correction, a failing unit conversion, a keyboard navigation issue or a reproducible API example. Include the smallest example that shows the problem, the expected result and the version you tested. Keep customer records and credentials private.
 
-[Technical support](https://www.limit.ro/suport/incident/) · [Careers and collaborations](https://www.limit.ro/cariere.html) · [Press](https://www.limit.ro/presa.html) · [Founder on GitHub](https://github.com/limitwebdesign)
+[Technical support](https://www.limit.ro/suport/incident/) · [Careers and collaborations](https://www.limit.ro/cariere.html) · [Press](https://www.limit.ro/presa.html) · [Founder on GitHub](https://github.com/viorelbrisc)
 
 ---
 
