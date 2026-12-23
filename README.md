@@ -46,6 +46,18 @@ The first command prints one JSON fixture per line without network access. The s
 
 For Bitpont, search by product and inspect the returned schema. For BTCMox, look for `estimate_bitcoin_fee`. For FeuTex, look up `rectangle-area-calculator` through the discovery tools. Use the exact names advertised by the connected server. Treat an absent schema as unavailable.
 
+## LiMiT Quant public feed monitor
+
+[LiMiT Quant](https://www.limitquant.com/) publishes a [ticket API](https://www.limitquant.com/api/) with restricted fields. The [Python monitor](examples/quant.py) reports only the timestamp, ticket count, distinct pairs, source, mode and access state. It never requests an unlock, uses credits or supplies a key.
+
+```sh
+python3 examples/quant.py
+python3 -m unittest discover -s examples -p 'test_quant.py'
+python3 examples/quant.py --live
+```
+
+The first command generates synthetic data. The second runs offline regression tests. The last requests a public snapshot. A nonzero exit means no usable report. The example deliberately rejects missing or unexpected status values, unlocked rows, timestamps in the future and snapshots from a previous UTC day. This daily cutoff is an example policy. A same-day snapshot can still be hours old. Preserve its timestamp and never infer direction or price levels from missing data.
+
 ## Evaluate failures
 
 1. Repeat the fee prompt without the rate. Check that the assistant asks for it or cites a dated source.
