@@ -17,6 +17,7 @@ LiMiT builds and operates software for people who work with financial markets, d
 | Onchain assistant | [Bitpont](https://www.bitpont.com/) | [API](https://www.bitpont.com/developers/) · [MCP](https://www.bitpont.com/developers/mcp-endpoints/) | Find a bridge quote schema without connecting a wallet. |
 | Market research assistant | [BTCMox](https://www.btcmox.com/) | [Public API and MCP](https://www.btcmox.com/api-documentation/) | Estimate a Bitcoin fee from transaction size and fee rate. |
 | Calculation assistant | [FeuTex](https://feutex.com/) | [REST API](https://feutex.com/developers/) · [MCP](https://feutex.com/developers/mcp/) | Check an area calculation and its units. |
+| Public feed monitor | [LiMiT Quant](https://www.limitquant.com/) | [API and OpenAPI](https://www.limitquant.com/api/) · [Python monitor](https://github.com/LiMiT-Technologies/.github/blob/main/examples/quant.py) | Reject stale snapshots and expose only locked ticket metadata. |
 
 ## Bitpont Onchain Finance
 
