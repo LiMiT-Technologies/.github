@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "transport": "streamable-http",
+  "servers": [
+    {
+      "id": "bitpont-complete",
+      "scope": "full",
+      "url": "https://www.bitpont.com/api/v1/mcp",
+      "docs": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
+    },
+    {
+      "id": "bitpont-adaptive",
+      "scope": "adaptive",
+      "url": "https://www.bitpont.com/api/v1/mcp/adaptive",
+      "docs": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
+    },
+    {
+      "id": "bitpont-readonly",
+      "scope": "data",
+      "url": "https://www.bitpont.com/api/v1/mcp/readonly",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-markets",
+      "scope": "data",
+      "url": "https://www.bitpont.com/api/v1/mcp/markets",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-tokens",
+      "scope": "data",
+      "url": "https://www.bitpont.com/api/v1/mcp/tokens",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-portfolio",
+      "scope": "data",
+      "url": "https://www.bitpont.com/api/v1/mcp/portfolio",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-discovery",
+      "scope": "data",
+      "url": "https://www.bitpont.com/api/v1/mcp/discovery",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-swap",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/swap",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-bridge",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/bridge",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-earn",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/earn",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-derivatives",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/derivatives",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-treasury",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/treasury",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "bitpont-payments",
+      "scope": "wallet",
+      "url": "https://www.bitpont.com/api/v1/mcp/payments",
+      "docs": "https://www.bitpont.com/developers/mcp-endpoints/"
+    },
+    {
+      "id": "btcmox",
+      "scope": "research",
+      "url": "https://www.btcmox.com/api/v1/mcp",
+      "docs": "https://www.btcmox.com/api-documentation/"
+    },
+    {
+      "id": "feutex",
+      "scope": "utilities",
+      "url": "https://feutex.com/mcp",
+      "docs": "https://feutex.com/developers/mcp/"
+    },
+    {
+      "id": "elek",
+      "scope": "energy",
+      "url": "https://www.elek.ro/api/v1/mcp",
+      "docs": "https://www.elek.ro/dezvoltatori/"
+    },
+    {
+      "id": "limit",
+      "scope": "documentation",
+      "url": "https://www.limit.ro/mcp.php",
+      "docs": "https://www.limit.ro/documentatie/mcp/"
+    }
+  ]
+}
