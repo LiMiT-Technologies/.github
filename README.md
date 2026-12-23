@@ -37,6 +37,21 @@ python3 -m unittest discover -s examples -p 'test_*.py'
 | [Public feed monitor](examples/quant.py) | UTC freshness and locked fields in LiMiT Quant snapshots |
 | [Node.js catalogue search](examples/discover.mjs) | Tool discovery for four Bitpont products using Node.js 20 or later |
 
+## Check documentation coverage before deploying an agent
+
+A catalogue can list a new service while a retrieval system still reads an older index. [Check both snapshots](examples/check_index.py) with Python 3.9+ and the standard library. Run from the repository root in a fresh checkout.
+
+```sh
+curl -fsS https://www.limit.ro/api/v1/ro/services.json -o services.json
+curl -fsS https://www.limit.ro/llms.txt -o llms.txt
+python3 examples/check_index.py services.json llms.txt
+python3 -m unittest discover -s examples -p test_check_index.py
+```
+
+Each service needs a unique ID and a unique HTTPS Markdown URL appearing exactly once as a simple list link. The checker reports the first failing record by position and exits with status 1. It allows unrelated index entries. It reads local files only and cannot establish page availability or MCP connectivity.
+
+Adapt the [OpenAPI definition](https://www.limit.ro/api/v1/openapi.json) and [API guide](https://www.limit.ro/documentatie/api/) example to your own catalogue by mapping records to `services[].id` and `services[].markdown`. Use matching locales for both snapshots.
+
 ## Contributing
 
 For documentation fixes, link to the page and explain what a reader would misunderstand. For code, include a small test with synthetic data. For web usability reports, name the browser, viewport and keyboard or pointer steps. Keep credentials, private customer data and unpublished reports out of public issues.
