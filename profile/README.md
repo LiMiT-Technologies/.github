@@ -58,6 +58,8 @@ Our [project directory](https://www.limit.ro/en/ecosystem/) brings together 17 i
 
 ## Build with us
 
+**For web teams** · [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) checks exported pages for broken anchors, missing image alternatives, disconnected labels and conflicting language links. Try the Romanian example locally with Python.
+
 **For application developers** · Start with the [LiMiT public API](https://www.limit.ro/documentatie/api/) to explore service information. The [Markdown guide](https://www.limit.ro/documentatie/markdown/) explains how to retrieve pages for text-based applications.
 
 **For AI engineers** · Open the [agent integration lab](https://github.com/LiMiT-Technologies/.github/blob/main/AGENT-LAB.md) for examples, a [machine-readable server directory](https://github.com/LiMiT-Technologies/.github/blob/main/examples/servers.json) and offline catalogue checks. The [benchmark fork](https://github.com/LiMiT-Technologies/agent-benchmark) covers workflow validation.
