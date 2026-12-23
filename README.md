@@ -12,8 +12,8 @@ LiMiT builds web applications, business software, online stores and data service
 | Explore web, commerce and automation services | [Services](https://www.limit.ro/servicii.htm) · [Applied AI](https://www.limit.ro/servicii-ai.html) |
 | Integrate company information | [JSON API](https://www.limit.ro/documentatie/api/) · [Markdown](https://www.limit.ro/documentatie/markdown/) · [MCP](https://www.limit.ro/documentatie/mcp/) |
 | Validate translation files | [Locale Check](https://github.com/LiMiT-Technologies/locale-check) |
-| Inspect local JSON and CSV files | [Local Data Workbench](https://github.com/limitwebdesign/local-data-workbench) |
-| Find broken documentation paths | [Markdown Path Check](https://github.com/limitwebdesign/markdown-path-check) |
+| Inspect local JSON and CSV files | [Local Data Workbench](https://github.com/viorelbrisc/local-data-workbench) |
+| Find broken documentation paths | [Markdown Path Check](https://github.com/viorelbrisc/markdown-path-check) |
 | Diagnose missing replies in an AI integration | [RPC Trace Check](https://github.com/LiMiT-Technologies/rpc-trace-check) |
 | Check exported pages for usability issues | [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) · [Romanian example](https://github.com/LiMiT-Technologies/html-preflight/blob/main/examples/ro.html) |
 | Check a public energy dataset | [Elek developer documentation](https://www.elek.ro/dezvoltatori/) |
