@@ -58,11 +58,11 @@ Our [project directory](https://www.limit.ro/en/ecosystem/) brings together 17 i
 
 ## Build with us
 
-**For web teams** · [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) checks exported pages for broken anchors, missing image alternatives, disconnected labels and conflicting language links. Try the Romanian example locally with Python.
+**For web teams** · [Locale Check](https://github.com/LiMiT-Technologies/locale-check) finds missing translations and altered placeholders before a build. [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) checks exported pages for broken anchors, missing image alternatives, disconnected labels and conflicting language links. Try the Romanian example locally with Python.
 
 **For application developers** · Start with the [LiMiT public API](https://www.limit.ro/documentatie/api/) to explore service information. The [Markdown guide](https://www.limit.ro/documentatie/markdown/) explains how to retrieve pages for text-based applications.
 
-**For AI engineers** · Open the [agent integration lab](https://github.com/LiMiT-Technologies/.github/blob/main/AGENT-LAB.md) for examples, a [machine-readable server directory](https://github.com/LiMiT-Technologies/.github/blob/main/examples/servers.json) and offline catalogue checks. The [benchmark fork](https://github.com/LiMiT-Technologies/agent-benchmark) covers workflow validation.
+**For AI engineers** · [RPC Trace Check](https://github.com/LiMiT-Technologies/rpc-trace-check) finds missing replies and slow requests in local JSON-RPC recordings. Open the [agent integration lab](https://github.com/LiMiT-Technologies/.github/blob/main/AGENT-LAB.md) for examples, a [machine-readable server directory](https://github.com/LiMiT-Technologies/.github/blob/main/examples/servers.json) and offline catalogue checks. The [benchmark fork](https://github.com/LiMiT-Technologies/agent-benchmark) covers workflow validation.
 
 **For contributors** · A useful contribution might be a Romanian translation correction, a failing unit conversion, a keyboard navigation issue or a reproducible API example. Include the smallest example that shows the problem, the expected result and the version you tested. Keep customer records and credentials private.
 
