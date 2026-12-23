@@ -8,6 +8,16 @@
 
 LiMiT builds and operates software for people who work with financial markets, documents, energy and commerce. Founded by [Viorel Ciprian Brisc](https://www.limit.ro/viorel-brisc.html), the company develops both the applications people use directly and the interfaces developers use to integrate them.
 
+## Developer launchpad
+
+**[Agent integration lab](https://github.com/LiMiT-Technologies/.github#readme)** · [Six Python test cases](https://github.com/LiMiT-Technologies/.github/blob/main/examples/checks.py) · [Node.js catalogue search](https://github.com/LiMiT-Technologies/.github/blob/main/examples/discover.mjs)
+
+| Build | Explore | Integrate | First test |
+| --- | --- | --- | --- |
+| Onchain assistant | [Bitpont](https://www.bitpont.com/) | [API](https://www.bitpont.com/developers/) · [MCP](https://www.bitpont.com/developers/mcp-endpoints/) | Find a bridge quote schema without connecting a wallet. |
+| Market research assistant | [BTCMox](https://www.btcmox.com/) | [Public API and MCP](https://www.btcmox.com/api-documentation/) | Estimate a Bitcoin fee from transaction size and fee rate. |
+| Calculation assistant | [FeuTex](https://feutex.com/) | [REST API](https://feutex.com/developers/) · [MCP](https://feutex.com/developers/mcp/) | Check an area calculation and its units. |
+
 ## Bitpont Onchain Finance
 
 [Bitpont](https://www.bitpont.com/) is LiMiT’s non-custodial exchange. Use the web app to explore a market, the [hosted API](https://www.bitpont.com/developers/) to integrate it into software, or [Model Context Protocol (MCP)](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to connect an assistant.
