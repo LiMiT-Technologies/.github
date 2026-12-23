@@ -1,61 +1,96 @@
-<p align="center">
-  <a href="https://www.limit.ro">
-    <img src="https://www.limit.ro/images/favicon.png" alt="LiMiT" width="96" height="96">
-  </a>
-</p>
+<p align="center"><a href="https://www.limit.ro/"><img src="https://www.limit.ro/images/favicon.png" width="72" alt="LiMiT"></a></p>
 
-<h1 align="center">LiMiT</h1>
+# LiMiT | Institute of Applied Technologies
 
-<p align="center">
-  <strong>Advanced digital infrastructure, proprietary software systems, AI automation, web architecture, quantitative tools, and capital-backed online platforms.</strong>
-</p>
+**Oradea, Romania · Founded in 2007 · Software, automation and onchain finance**
 
-<p align="center">
-  <a href="https://www.limit.ro"><strong>Website</strong></a>
-  ·
-  <a href="https://www.linkedin.com/company/limitgrp/"><strong>LinkedIn</strong></a>
-  ·
-  <a href="https://x.com/limitwebdesign"><strong>X</strong></a>
-  ·
-  <a href="https://www.pinterest.com/limitdev/"><strong>Pinterest</strong></a>
-  ·
-  <a href="https://www.facebook.com/limitdev/"><strong>Facebook</strong></a>
-</p>
+[Company](https://www.limit.ro/) · [Project directory](https://www.limit.ro/ecosistem.html) · [Developer API](https://www.limit.ro/documentatie/api/) · [Contact](https://www.limit.ro/contact.htm)
 
-<p align="center">
-  <img alt="Founded" src="https://img.shields.io/badge/Founded-2007-111111?style=for-the-badge">
-  <img alt="Origin" src="https://img.shields.io/badge/Origin-Romania-111111?style=for-the-badge">
-  <img alt="Systems" src="https://img.shields.io/badge/Focus-Digital%20Infrastructure-0A66C2?style=for-the-badge">
-  <img alt="AI" src="https://img.shields.io/badge/AI-Automation%20Systems-6F42C1?style=for-the-badge">
-  <img alt="Capital" src="https://img.shields.io/badge/Capital-Long%20Term%20Platforms-00875A?style=for-the-badge">
-</p>
+LiMiT builds and operates software for people who work with financial markets, documents, energy and commerce. Founded by [Viorel Ciprian Brisc](https://www.limit.ro/viorel-brisc.html), the company develops both the applications people use directly and the interfaces developers use to integrate them.
 
-<br>
+## Bitpont Onchain Finance
 
-<p align="center">
-  <em>Software systems. Infrastructure. Automation. Digital assets. Capital intelligence.</em>
-</p>
+[Bitpont](https://www.bitpont.com/) is LiMiT’s non-custodial exchange. Use the web app to explore a market, the [hosted API](https://www.bitpont.com/developers/) to integrate it into software, or [Model Context Protocol (MCP)](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to connect an assistant.
 
----
+| Product | Start here | What to verify |
+| --- | --- | --- |
+| [Swap](https://www.bitpont.com/swap/networks/) | Choose a network and identify both tokens by address. Compare quotes for the same input amount. | Minimum received, fees, price impact and quote expiry |
+| [Bridge](https://www.bitpont.com/bridge/) | Select the source network, destination, asset and recipient. Compare expected delivery amounts. | Destination token contract, gas requirements and delivery receipt |
+| [Earn](https://www.bitpont.com/earn/) | Compare lending, staking and liquidity positions by protocol and underlying asset. | Variable rates, withdrawal conditions, liquidity and any collateral requirements |
+| [Derivatives](https://www.bitpont.com/derivatives/) | Compare instruments by venue, settlement asset and funding interval. | Mark price, margin, liquidation exposure and order status |
 
-## About LiMiT
+A bridge illustrates why these checks matter. A source transaction can be confirmed while delivery is still pending. Keep the route identifier and source transaction hash, then verify the destination receipt before marking the transfer complete.
 
-**LiMiT** is a technology-driven company building and operating proprietary digital systems across software, infrastructure, automation, AI-assisted workflows, data-centric online businesses, and capital-backed digital platforms.
+### Choose a connection
 
-Founded in Romania and active since **2007**, LiMiT evolved from web development and high-performance digital execution into a broader technology ecosystem focused on resilient systems, proprietary tools, automation layers, market intelligence, and long-term digital asset growth.
+Use one hosted MCP connection per client. Paste the URL into a client that supports Streamable HTTP. The [endpoint directory](https://www.bitpont.com/developers/mcp-endpoints/) describes permissions for each specialist connection.
 
-LiMiT is not built as a conventional agency.
+| Connection | Hosted URL | When to use it |
+| --- | --- | --- |
+| Adaptive | `https://www.bitpont.com/api/v1/mcp/adaptive` | Start with 12 tools and load schemas on demand. |
+| Complete | `https://www.bitpont.com/api/v1/mcp` | Load all 1,253 tool definitions by default. |
+| Discovery | `https://www.bitpont.com/api/v1/mcp/discovery` | Search the catalogue and restrict execution to permitted reads. |
+| Read-Only | `https://www.bitpont.com/api/v1/mcp/readonly` | Build a public data assistant. |
 
-It operates more like a compact technical holding: designing systems, deploying infrastructure, owning platforms, improving digital assets, automating workflows, and using software as leverage across multiple online verticals.
+For a narrower integration, append one of these paths to `https://www.bitpont.com/api/v1/mcp`.
 
----
+- **Data** · `/markets` for market comparisons, `/tokens` for asset identity, `/portfolio` for public balances and positions.
+- **Wallet workflows** · `/swap`, `/bridge`, `/earn` and `/derivatives` cover the four products above. Use `/treasury` for Safe proposals and `/payments` for payment batches.
 
-## Operating Model
+Start with a read-only question such as *Which tools compare bridge quotes, and what inputs do they require?* Review the returned schema before building a request. Keep wallet authorization separate from discovery. Never put recovery phrases or private keys in prompts, issues or configuration files.
 
-```txt
-Build proprietary systems.
-Own digital infrastructure.
-Automate repeated work.
-Use software as leverage.
-Protect strategic knowledge.
-Convert technical execution into long-term assets.
+### Try the API without a wallet
+
+The [Node.js example](https://github.com/LiMiT-Technologies/.github/blob/main/examples/discover.mjs) searches tool descriptions. It sends one request per command and prints the JSON response. It cannot sign or submit a transaction.
+
+```sh
+git clone https://github.com/LiMiT-Technologies/.github.git limit-examples
+cd limit-examples
+# Node.js 20 or newer, no packages required
+node examples/discover.mjs swap quote
+node examples/discover.mjs bridge quote
+node examples/discover.mjs earn position
+node examples/discover.mjs derivatives market
+```
+
+For a direct HTTP request, use the same search endpoint. Change the search words to narrow the results.
+
+```sh
+curl -fsS https://www.bitpont.com/api/v1/agent/tools \
+  -H 'Content-Type: application/json' \
+  -d '{"product":"bridge","q":"quote","limit":5}'
+```
+
+## Across the LiMiT ecosystem
+
+### Markets and Web3
+
+Alongside Bitpont, [BTCMox](https://www.btcmox.com/) provides charts, liquidity and funding comparisons. [LiMiT Quant](https://www.limitquant.com/) publishes signals for Bitcoin, Ethereum and Solana through a dashboard and API. [Onooks](https://www.onooks.org/) documents OOKS on Ethereum. [Splonky](https://splonky.art/) brings together a digital art collection and its Solana community.
+
+### Tools and services
+
+| Project | What you can do |
+| --- | --- |
+| [FeuTex](https://feutex.com/) | Convert units, calculate values and process documents in a browser, or integrate tools through REST and MCP. |
+| [Hulaho](https://www.hulaho.com/) | Ask questions and analyse saved reference material with an AI assistant. |
+| [Elek](https://www.elek.ro/) | Compare Romanian energy offers, locate EV chargers and request electrical or solar installation quotes. |
+| [Aximo](https://www.aximo.ro/) | Compare vehicle rentals offered directly by owners in Romania. |
+| [Cupid Hive](https://www.cupidhive.com/) | Discover local dating profiles and exchange messages. |
+| [LiMiT Agency](https://www.limit.agency/) | Work with LiMiT’s marketing division on search, social and email campaigns. |
+
+### Learning, publishing and commerce
+
+- [Onooks.com](https://www.onooks.com/) offers programming tutorials and API debugging exercises. [Zax News](https://www.zaxnews.com/) covers technology, science and international affairs. [VGO Promo](https://www.vgopromo.com/) explains promotional terms and eligibility.
+- [Amado](https://www.amado.ro/) offers fashion and home goods in Romania. [Omeda](https://www.omeda.es/) serves Spanish-speaking fashion shoppers. [Daoox](https://www.daoox.com/) supplies professional equipment for workshops, stores and kitchens.
+
+## Build with LiMiT
+
+For company and service information, use the [LiMiT JSON API](https://www.limit.ro/documentatie/api/), [LiMiT MCP server](https://www.limit.ro/documentatie/mcp/) or [Markdown pages for agents](https://www.limit.ro/documentatie/markdown/). For example, retrieve the Romanian service directory with a single request.
+
+```sh
+curl -fsS https://www.limit.ro/api/v1/ro/services.json
+```
+
+We welcome corrections, reproducible examples and documentation improvements. [Fork the repository](https://github.com/LiMiT-Technologies/.github/fork), make a focused change and open a pull request with the command you tested and a redacted result. For integration enquiries, email [contact@limit.ro](mailto:contact@limit.ro).
+
+[LinkedIn](https://www.linkedin.com/company/limitgrp/) · [X](https://x.com/limitwebdesign) · [Facebook](https://www.facebook.com/limitdev/) · [Pinterest](https://www.pinterest.com/limitdev/)
