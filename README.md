@@ -4,6 +4,40 @@
 
 Use six small requests to evaluate how an assistant handles tool selection, arithmetic, units and unavailable services. The fixtures use synthetic inputs. They require no account, token or wallet.
 
+## Choose a hosted connection
+
+The [JSON directory](examples/servers.json) contains 13 Bitpont connections plus BTCMox, FeuTex, Elek and LiMiT. LiMiT Quant has a separate REST example below. Run the [configuration helper](examples/connection.py) from the repository root with Python 3.10 or later.
+
+```sh
+python3 examples/connection.py
+python3 examples/connection.py bitpont-discovery
+python3 examples/connection.py btcmox
+python3 examples/connection.py feutex
+python3 examples/connection.py elek
+python3 examples/connection.py limit
+```
+
+The first command lists IDs, scopes and documentation. Each remaining command prints one JSON fragment for a URL-based client. The helper does not install anything, edit settings or contact a server. Select one Bitpont connection. Complete, Adaptive and the six wallet-capable connections require the explicit `--include-wallet-capable` option to print their configuration. This option only controls local output. Review client permissions separately.
+
+### Two public data exercises
+
+- **[Elek](https://www.elek.ro/dezvoltatori/)** · Ask for an estimate for 20 kWh of DC charging in Romania. Compare `list_ev_rates` with [the REST response](https://www.elek.ro/api/v1/ev-rates?kind=DC&kwh=20). Preserve the currency and distinguish the energy estimate from parking, session fees and plan conditions. Do not treat a network tariff as a guarantee for a particular station.
+- **[LiMiT](https://www.limit.ro/documentatie/mcp/)** · Call `get_page` with `{"lang":"ro","id":"ai"}` and check that the resulting page is in Romanian. Use `list_integrations` to discover connected sources. Listing another service's tools does not execute them.
+
+## Detect an MCP catalogue change
+
+Save the [tools/list](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) responses from two runs of the same endpoint with identical access and filters. Each file can contain one response, one result object or an ordered JSON array of pages. Follow every nextCursor before comparing. Keep exports local because tool descriptions may contain private data.
+
+```sh
+python3 examples/catalogue_diff.py baseline.json candidate.json
+python3 examples/catalogue_diff.py baseline.json candidate.json --strict
+python3 -m unittest discover -s examples -p 'test_*.py'
+```
+
+The [comparison script](examples/catalogue_diff.py) reports added and removed names, input and output schema changes, annotations and execution metadata. Exit **0** means no flagged change. Exit **1** means review is needed. Exit **2** indicates invalid input or an unsuccessful read. Additions trigger review only with `--strict`. Use `--expected-count 1253` only for a pinned Bitpont Complete baseline that expects that count.
+
+A changed schema needs human review. The script compares JSON structure, ignores display descriptions, and cannot prove that a server returned every intermediate page. It rejects duplicate names, repeated cursors, unfinished pagination and exports over 16 MiB. It never calls a tool.
+
 ## Connect one service at a time
 
 | Task | Documentation | Remote MCP URL |
