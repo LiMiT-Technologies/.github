@@ -23,6 +23,12 @@ Consider a customer asking for a quote. They want to know whether a product is a
 
 [Explore our services](https://www.limit.ro/servicii.htm) · [Applied AI for businesses](https://www.limit.ro/servicii-ai.html) · [Company history](https://www.limit.ro/despre.htm)
 
+## Engineering research
+
+[Viorel Brisc](https://www.limit.ro/viorel-brisc.html), founder and CEO of [LiMiT](https://www.limit.ro/), writes about cybersecurity and digital resilience, AI permissions and automation, financial technology and digital assets, and the web infrastructure behind these services.
+
+[When is the shop caught up? Three clocks for order recovery](https://github.com/LiMiT-Technologies/.github/blob/main/research/order-recovery.md) · In seven simulated scenarios, compare when processing resumes, when the original orders finish and when the queue stays empty. The note includes runnable JavaScript and a tabletop exercise.
+
 ## The LiMiT ecosystem
 
 Our [project directory](https://www.limit.ro/en/ecosystem/) brings together 17 initiatives. Each starts with a different practical problem.
