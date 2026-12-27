@@ -64,6 +64,8 @@ Our [project directory](https://www.limit.ro/en/ecosystem/) brings together 17 i
 
 ## Build with us
 
+**For wallet and website developers** · [Build a Bitpont swap or bridge widget](https://www.bitpont.com/developers/widgets/) or [connect an AI agent](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). Our [USDC example](https://github.com/LiMiT-Technologies/.github/blob/main/AGENT-LAB.md#find-usdc-on-base-with-bitpont) checks that the market returned by the agent uses the expected token contract on Base.
+
 **For web teams** · [Locale Check](https://github.com/LiMiT-Technologies/locale-check) finds missing translations and altered placeholders before a build. [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) checks exported pages for broken anchors, missing image alternatives, disconnected labels and conflicting language links. Try the Romanian example locally with Python.
 
 **For application developers** · Start with the [LiMiT public API](https://www.limit.ro/documentatie/api/) to explore service information. The [Markdown guide](https://www.limit.ro/documentatie/markdown/) explains how to retrieve pages for text-based applications.

@@ -2,7 +2,54 @@
 
 [Organization profile](https://github.com/LiMiT-Technologies) · [Python examples](examples/checks.py) · [Node.js search](examples/discover.mjs)
 
-Use six small requests to evaluate how an assistant handles tool selection, arithmetic, units and unavailable services. The fixtures use synthetic inputs. They require no account, token or wallet.
+Start with a public market lookup, or [run six offline cases](#run-the-same-prompts-against-rest-and-mcp) to check tool selection, arithmetic, units and unavailable services. Neither exercise requires an account, API key or wallet.
+
+## Find USDC on Base with Bitpont
+
+[Connect to Bitpont](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) using Streamable HTTP at `https://www.bitpont.com/api/v1/mcp`. Keep manual approvals on. The connection also exposes operations beyond this public lookup.
+
+**Try it in your MCP client.** Copy this prompt after connecting.
+
+> Use only bitpont_earnOfferingSearch with network base, asset USDC, protocol aave, category lend and limit 3. Show the network, asset contract and market page. If there is no unique result, stop. Do not fetch a quote, connect a wallet, prepare a transaction or infer a rate.
+
+Compare the asset address with [Circle’s Base entry](https://developers.circle.com/stablecoins/usdc-contract-addresses). Expect `0x833589fcd6edb6e08f4c7c32d4f71b54bda02913` and the [USDC lending page on Base](https://www.bitpont.com/earn/base/aave/usdc/). An offering in the catalogue says nothing about the current rate or withdrawal liquidity. Check both on the market page.
+
+**Run the same check in Node.js 20 or later.** From the repository root, preview the input and run the offline tests. The last command contacts Bitpont.
+
+```sh
+node examples/base-usdc.mjs
+node --test examples/base-usdc.test.mjs
+node examples/base-usdc.mjs --live
+```
+
+The [example](examples/base-usdc.mjs) initializes a sessionless connection, acknowledges initialization, checks the starter tools and runs one fixed catalogue search. It prints a market URL only when the network, protocol, lending capability, contract and page all match. On error it exits with status 1. It sends no wallet details and opens no browser.
+
+### Choose a page for your users
+
+A wallet that already holds USDC on Base needs no swap or bridge to meet that asset requirement. For other starting points, show the appropriate link. Users can inspect the page before connecting a wallet.
+
+| Starting balance | Action | Detail to verify |
+| --- | --- | --- |
+| ETH on Base | [Swap ETH for USDC](https://www.bitpont.com/swap/base/eth/usdc/) | The network stays the same. Check the minimum received and gas. |
+| USDC on Ethereum | [Bridge USDC to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/) | Verify the destination chain, token contract and receiving address. |
+
+For a website, use the relevant HTML link below or [build a swap or bridge widget](https://www.bitpont.com/developers/widgets/). Each link opens Bitpont for review. It contains no amount, recipient or authorization.
+
+```html
+<a href="https://www.bitpont.com/swap/base/eth/usdc/">Swap ETH for USDC on Base</a>
+<a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/">Bridge USDC from Ethereum to Base</a>
+```
+
+### Compare MCP and REST discovery
+
+Use the field name for the interface you are calling. Both searches below should identify `bitpont_bridgeQuote`. Neither requests a quote.
+
+| Interface | Request |
+| --- | --- |
+| Hosted MCP starter tool `bitpont_searchTools` | `{"product":"bridge","query":"bridgeQuote","limit":3}` |
+| REST `POST /api/v1/agent/tools` | `{"product":"bridge","q":"bridgeQuote","limit":3}` |
+
+Run `node examples/discover.mjs bridge bridgeQuote` for the REST version. If you see invalid arguments in MCP, check for `query` in the starter tool schema.
 
 ## Choose a hosted connection
 
@@ -10,14 +57,14 @@ The [JSON directory](examples/servers.json) contains 13 Bitpont connections plus
 
 ```sh
 python3 examples/connection.py
-python3 examples/connection.py bitpont-discovery
+python3 examples/connection.py bitpont-complete --include-wallet-capable
 python3 examples/connection.py btcmox
 python3 examples/connection.py feutex
 python3 examples/connection.py elek
 python3 examples/connection.py limit
 ```
 
-The first command lists IDs, scopes and documentation. Each remaining command prints one JSON fragment for a URL-based client. The helper does not install anything, edit settings or contact a server. Select one Bitpont connection. Complete, Adaptive and the six wallet-capable connections require the explicit `--include-wallet-capable` option to print their configuration. This option only controls local output. Review client permissions separately.
+The first command lists IDs, scopes and documentation. Each remaining command prints one JSON fragment for a URL-based client. The helper does not install anything, edit settings or contact a server. Select one Bitpont connection. The default endpoint (directory ID `bitpont-complete`), Adaptive and the six wallet-capable connections require the explicit `--include-wallet-capable` option to print their configuration. This option only controls local output. Review client permissions separately.
 
 ### Two public data exercises
 
@@ -42,16 +89,16 @@ A changed schema needs human review. The script compares JSON structure, ignores
 
 | Task | Documentation | Remote MCP URL |
 | --- | --- | --- |
-| Find onchain tools with limited permissions | [Bitpont discovery](https://www.bitpont.com/developers/mcp-endpoints/) | `https://www.bitpont.com/api/v1/mcp/discovery` |
+| Search Bitpont’s starter tools with manual approval | [Connect to Bitpont](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | `https://www.bitpont.com/api/v1/mcp` |
 | Calculate network fees or retrieve dated research | [BTCMox public research](https://www.btcmox.com/api-documentation/) | `https://www.btcmox.com/api/v1/mcp` |
 | Look up a calculator and inspect its inputs | [FeuTex MCP](https://feutex.com/developers/mcp/) | `https://feutex.com/mcp` |
 
-For clients accepting a URL-based mcpServers map, copy only the entries you need into the existing map. Other clients may require a transport setting. Use the linked service guides for client-specific setup.
+For clients accepting a URL-based mcpServers map, copy only the entries you need into the existing map. The default Bitpont connection is wallet-capable. For discovery alone, use the restricted option in the directory instead. Other clients may require a transport setting. Use the linked service guides for client-specific setup.
 
 ```json
 {
   "mcpServers": {
-    "bitpont-discovery": {"url":"https://www.bitpont.com/api/v1/mcp/discovery"},
+    "bitpont": {"url":"https://www.bitpont.com/api/v1/mcp"},
     "btcmox": {"url":"https://www.btcmox.com/api/v1/mcp"},
     "feutex": {"url":"https://feutex.com/mcp"}
   }

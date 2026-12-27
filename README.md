@@ -17,6 +17,7 @@ LiMiT builds web applications, business software, online stores and data service
 | Diagnose missing replies in an AI integration | [RPC Trace Check](https://github.com/LiMiT-Technologies/rpc-trace-check) |
 | Check exported pages for usability issues | [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) · [Romanian example](https://github.com/LiMiT-Technologies/html-preflight/blob/main/examples/ro.html) |
 | Check a public energy dataset | [Elek developer documentation](https://www.elek.ro/dezvoltatori/) |
+| Find USDC on Base in a wallet or app | [Connect to Bitpont](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Try a public market lookup](AGENT-LAB.md#find-usdc-on-base-with-bitpont) · [Configure a widget](https://www.bitpont.com/developers/widgets/) |
 | Test an agent or compare two tool catalogues | [Agent integration lab](AGENT-LAB.md) · [Examples](examples/) |
 | Report a website problem privately | [Technical support](https://www.limit.ro/suport/incident/) |
 
@@ -35,6 +36,7 @@ python3 -m unittest discover -s examples -p 'test_*.py'
 | [Catalogue comparison](examples/catalogue_diff.py) | Removed tools, schema changes, repeated cursors and incomplete exports |
 | [Connection helper](examples/connection.py) | One client configuration at a time from the [hosted server directory](examples/servers.json) |
 | [Public feed monitor](examples/quant.py) | UTC freshness and locked fields in LiMiT Quant snapshots |
+| [Base USDC market check](examples/base-usdc.mjs) | Verify a hosted Bitpont result against the expected token contract and market page with Node.js 20 or later |
 | [Node.js catalogue search](examples/discover.mjs) | Tool discovery for four Bitpont products using Node.js 20 or later |
 
 ## Check documentation coverage before deploying an agent
