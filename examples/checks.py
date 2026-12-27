@@ -9,7 +9,7 @@ CASES = [
         "url": "https://www.bitpont.com/api/v1/agent/tools",
         "body": {
             "product": "swap",
-            "q": "quote",
+            "q": "swapQuote",
             "limit": 5
         }
     },
@@ -18,7 +18,7 @@ CASES = [
         "url": "https://www.bitpont.com/api/v1/agent/tools",
         "body": {
             "product": "bridge",
-            "q": "quote",
+            "q": "bridgeQuote",
             "limit": 5
         }
     },
@@ -27,7 +27,7 @@ CASES = [
         "url": "https://www.bitpont.com/api/v1/agent/tools",
         "body": {
             "product": "earn",
-            "q": "position",
+            "q": "earnWalletExposure",
             "limit": 5
         }
     },
@@ -35,8 +35,8 @@ CASES = [
         "service": "Bitpont",
         "url": "https://www.bitpont.com/api/v1/agent/tools",
         "body": {
-            "product": "derivatives",
-            "q": "market",
+            "product": "perps",
+            "q": "perpMarkets",
             "limit": 5
         }
     },
@@ -66,11 +66,27 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
+
+def check_search(body, response):
+    """Require the named capability for the requested product. Never call it."""
+    data = response.get("data") if isinstance(response, dict) else None
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list) or response.get("state") != "available":
+        raise ValueError("tool catalogue unavailable")
+    for item in items:
+        if (isinstance(item, dict) and item.get("mcp") == "bitpont_" + body["q"]
+                and isinstance(item.get("products"), list) and body["product"] in item["products"]):
+            return
+    raise ValueError("expected capability missing for " + body["product"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     live = parser.parse_args().live
     client = urllib.request.build_opener(NoRedirect)
+    agent = "LiMiT-Agent-Lab/1.0 (+https://github.com/LiMiT-Technologies/.github; Python urllib)"
+    client.addheaders = [("User-Agent", agent)]
     failed = False
     for case in CASES:
         if not live:
@@ -88,6 +104,8 @@ def main():
                     raise ValueError("empty or unexpected response")
                 if isinstance(data, dict) and (data.get("error") or data.get("ok") is False):
                     raise ValueError("API reported an error")
+                if case["service"] == "Bitpont":
+                    check_search(case["body"], data)
                 print(json.dumps({"case": case, "response": data}))
         except (OSError, ValueError) as error:
             failed = True

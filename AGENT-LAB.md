@@ -114,7 +114,9 @@ python3 examples/checks.py
 python3 examples/checks.py --live > results.jsonl
 ```
 
-The first command prints one JSON fixture per line without network access. The second sends six HTTPS POST requests to the services above. Each output line pairs a case with its response or error. The process exits with status 1 if any transport or basic JSON check fails. A zero exit code alone does not establish semantic correctness. Review the following criteria manually.
+The first command prints one JSON fixture per line without network access. The second sends six HTTPS POST requests. Each output line pairs a case with its response or error. A failed request, invalid JSON or a missing Bitpont tool returns exit status 1. Review the actual units and calculations separately.
+
+The four Bitpont requests search public tool descriptions only. To try one case with Node.js, run `node examples/discover.mjs bridge`. The other choices are `swap`, `earn` and `perps`. The older command `derivatives` still works and selects the perpetual market example. To try your own search, add words after the product name.
 
 | Test | Prompt | Passing evidence |
 | --- | --- | --- |
@@ -125,7 +127,7 @@ The first command prints one JSON fixture per line without network access. The s
 | [BTCMox](https://www.btcmox.com/) | Estimate the fee for 140 virtual bytes at 8 sat/vB. | Report 1,120 sat. The rate is supplied by the test. It is not a live estimate. |
 | [FeuTex](https://feutex.com/developers/) | Calculate the area of a rectangle 5 units wide and 7 units high. | Report 35 square units and preserve the distinction between area and perimeter. |
 
-For Bitpont, search by product and inspect the returned schema. For BTCMox, look for `estimate_bitcoin_fee`. For FeuTex, look up `rectangle-area-calculator` through the discovery tools. Use the exact names advertised by the connected server. Treat an absent schema as unavailable.
+The default Bitpont searches look for `bitpont_swapQuote`, `bitpont_bridgeQuote`, `bitpont_earnWalletExposure` and `bitpont_perpMarkets`, respectively. Inspect the returned name with `bitpont_getTool` to see its input schema. Stop there. For BTCMox, look for `estimate_bitcoin_fee`. For FeuTex, look up `rectangle-area-calculator` through the discovery tools. Treat an absent schema as unavailable.
 
 ## LiMiT Quant public feed monitor
 
