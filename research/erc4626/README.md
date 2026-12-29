@@ -90,7 +90,15 @@ The deployed module matched all four displayed quantities in each of the five br
 
 The [page edit](propose-page.mjs) adds a visible revision date, links to the deployed calculation module and the tests, and an example that isolates the effect of virtual offsets. The date **29 December 2026** records this edit to the example. Publication on BTCMox is pending. The calculator logic stays unchanged.
 
-Try the example with [both offsets at zero](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D) and then with [both offsets at one](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A1%2C%22virtualShares%22%3A1%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D). In each case the vault has 1,000 asset units and 300 issued shares. The owner requests 10 asset units and holds three shares. Adding one to each total changes the required shares from three to four, even though the downward conversion still returns three. For comparison, [request 11 asset units with zero offsets](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A11%2C%22owned%22%3A3%7D) to see the same shortfall from changing just the withdrawal amount.
+Try the following cases in order. Each starts with 1,000 asset units, 300 issued shares and three shares in the owner's balance. Compare the second and third cases with the first to isolate the effect of each change.
+
+| Open in the calculator | Assets requested | Virtual assets / shares | Shares required | Conversion | Balance covers request |
+| --- | ---: | --- | ---: | ---: | --- |
+| [Start with zero offsets](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/?example=zero-offsets#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D) | 10 | 0 / 0 | 3 | 3 | Yes |
+| [Add one to each total](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/?example=unit-offsets#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A1%2C%22virtualShares%22%3A1%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D) | 10 | 1 / 1 | 4 | 3 | No |
+| [Request one more asset instead](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/?example=eleven-assets#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A11%2C%22owned%22%3A3%7D) | 11 | 0 / 0 | 4 | 3 | No |
+
+The calculator reads shared inputs when the page loads. Each link above uses a distinct example name so switching cases in the same tab loads the new values. If you paste a different input fragment onto an already open calculator URL, reload the page before reading the result.
 
 ### Preview the HTML and Markdown together
 

@@ -27,6 +27,22 @@ test('the example changes only the two virtual amounts', () => {
   }
 });
 
+test('guide links open distinct documents and reproduce the recorded scenarios', () => {
+  const guide = readFileSync(new URL('README.md', import.meta.url), 'utf8');
+  const observations = JSON.parse(readFileSync(new URL('observed.json', import.meta.url), 'utf8'));
+  const links = [...guide.matchAll(/\]\((https:[^\s)]+#inputs=[^\s)]+)\)/g)].map(match => new URL(match[1]));
+  assert.equal(links.length, 3);
+  const documents = new Set();
+  for (const [index, link] of links.entries()) {
+    assert.equal(link.origin + link.pathname, 'https://www.btcmox.com/erc4626-withdraw-rounding-calculator/');
+    const input = JSON.parse(decodeURIComponent(link.hash.slice('#inputs='.length)));
+    assert.deepEqual(input, observations[[0, 2, 1][index]].input);
+    // Changing only the fragment can leave the previous result on screen.
+    documents.add(link.search);
+  }
+  assert.equal(documents.size, links.length);
+});
+
 test('refuse an unrelated input before writing anything', t => {
   const root = temporary(t);
   const output = join(root, 'proposal');
