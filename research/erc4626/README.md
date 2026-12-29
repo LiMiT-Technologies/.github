@@ -1,12 +1,25 @@
 # How many shares does an ERC-4626 withdrawal require?
 
-**LiMiT Technologies · Reference model v1 · 29 December 2026**
+**LiMiT Technologies · Reference model v1.1 · 29 December 2026**
 
 In a vault with 1,000 asset units, 300 share units and no offsets or fees, an owner with three shares can cover a withdrawal of 10 asset units. A request for 11 needs four shares. A generic conversion rounds both requests down to three shares, so it misses the shortfall.
 
 [Source](model.mjs) · [Browser observations](observed.json) · [Tests](model.test.mjs) · [OpenZeppelin comparison](compare.mjs)
 
-This is a separately written implementation of the formulas published by the [BTCMox withdrawal calculator](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/). LiMiT operates BTCMox. The version and date above identify this example. We have not verified the deployed site's build date or established that its source is identical to this module.
+This is a separately written implementation of the formulas published by the [BTCMox withdrawal calculator](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/). LiMiT operates BTCMox. The version and date above identify this example. We also checked the actual [deployed browser module](https://www.btcmox.com/assets/frontier-defi.4a13250f36d352b7.js) against the reference and the contract.
+
+## Deployed source and dates
+
+On 29 December 2026 the calculator page selected `erc4626-withdraw-rounding-calculator` through its `data-tool` attribute. The [browser entry point](https://www.btcmox.com/assets/advanced-app.a9a506ac24dcd234.js) imports the [registry](https://www.btcmox.com/assets/tool-registry.a4755f4a30619732.js), which imports the [DeFi module](https://www.btcmox.com/assets/frontier-defi.4a13250f36d352b7.js). In that module, lines 13–14 implement integer rounding and adjusted totals. Search for the calculator slug on line 20 to see the withdrawal, conversion and redemption calculations.
+
+| Public resource | HTTP Last-Modified header in UTC |
+| --- | --- |
+| [Calculator HTML](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/) | 23 December 2026, 00:05:47 |
+| [Calculation module](https://www.btcmox.com/assets/frontier-defi.4a13250f36d352b7.js) | 14 September 2026, 01:04:58 |
+
+These headers describe the files delivered by the server. They do not establish when someone last edited the text or changed a formula. The calculator page had no visible editorial revision date when checked.
+
+The deployed JavaScript applies a safe-integer display limit and can parse form strings. This reference accepts numeric inputs and keeps results as BigInt. The comparisons below use numeric inputs with results in the shared display range.
 
 ## Try it locally
 
@@ -62,6 +75,19 @@ node compare.mjs
 
 The script compiles a test vault, sets synthetic totals and evaluates the inherited [previewWithdraw, convertToShares and previewRedeem methods](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.4.0/contracts/token/ERC20/extensions/ERC4626.sol#L121-L168) in a local virtual machine. Ten sets of inputs at decimals offsets 0, 1 and 3 produced 90 matching values. This checks the reference arithmetic on the shared set of inputs. It does not audit the deployed website, simulate live transfers or cover fee overrides.
 
+## Check the exact BTCMox code
+
+After installing the comparison dependencies, download the versioned public JavaScript to a temporary file. The [adapter](deployed.mjs) checks its SHA-256 digest before importing those same bytes. It refuses to run a different file.
+
+```sh
+curl -fsS https://www.btcmox.com/assets/frontier-defi.4a13250f36d352b7.js -o btcmox-frontier-4a13250f.js
+node compare.mjs btcmox-frontier-4a13250f.js
+```
+
+The deployed module matched all four displayed quantities in each of the five browser cases. For the 30 synthetic vault states, both the deployed module and the reference matched the contract on all 90 quotes. The zero-offset browser examples exercise a different ratio from the default OpenZeppelin vault. No independent audit or production deployment is implied.
+
 ## Revision history
+
+- **29 December 2026 · v1.1.** Added the public import chain, observed HTTP dates and a direct comparison using the deployed module.
 
 - **29 December 2026 · v1.** Published the integer model, five browser cases, boundary tests and a comparison with OpenZeppelin Contracts 5.4.0. See the [ERC-4626 specification](https://eips.ethereum.org/EIPS/eip-4626#security-considerations) for rounding guidance.

@@ -5,6 +5,17 @@ import { createVM } from '@ethereumjs/vm';
 import { getBytes, Interface } from 'ethers';
 import solc from 'solc';
 import { calculate } from './model.mjs';
+import { loadCalculator } from './deployed.mjs';
+
+const deployed = process.argv[2] ? await loadCalculator(process.argv[2]) : null;
+if (deployed) {
+  const observations = JSON.parse(readFileSync(new URL('./observed.json', import.meta.url), 'utf8'));
+  for (const { input, display } of observations) {
+    const expected = [display.withdrawShares, display.convertedShares, display.extraShares, display.redeemAssets];
+    assert.deepEqual(deployed(input).map(String), expected, JSON.stringify(input));
+  }
+  console.log('The deployed module matched all four browser outputs in each of the five examples.');
+}
 
 // Only the vault state is synthetic. All three quotes come from ERC4626.
 const source = `// SPDX-License-Identifier: MIT
@@ -70,7 +81,13 @@ for (const offset of [0, 1, 3]) {
     const quotes = iface.decodeFunctionResult('quote', execResult.returnValue);
     const { withdrawShares, convertedShares, redeemAssets } = calculate(input);
     assert.deepEqual([withdrawShares, convertedShares, redeemAssets], [...quotes], JSON.stringify(input));
+    if (deployed) {
+      const [burn, conversion, extra, redemption] = deployed(input);
+      assert.deepEqual([burn, conversion, redemption], [...quotes], JSON.stringify(input));
+      assert.equal(extra, burn - conversion);
+    }
     checked++;
   }
 }
 console.log(`${checked} scenarios matched all three OpenZeppelin Contracts 5.4.0 quotes.`);
+if (deployed) console.log('The deployed module also matched all three contract quotes for every scenario.');
