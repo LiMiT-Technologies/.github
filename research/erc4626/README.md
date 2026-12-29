@@ -86,7 +86,30 @@ node compare.mjs btcmox-frontier-4a13250f.js
 
 The deployed module matched all four displayed quantities in each of the five browser cases. For the 30 synthetic vault states, both the deployed module and the reference matched the contract on all 90 quotes. The zero-offset browser examples exercise a different ratio from the default OpenZeppelin vault. No independent audit or production deployment is implied.
 
+## Proposed page revision
+
+The [page edit](propose-page.mjs) adds a visible revision date, links to the deployed calculation module and the tests, and an example that isolates the effect of virtual offsets. The date **29 December 2026** records this edit to the example. Publication on BTCMox is pending. The calculator logic stays unchanged.
+
+Try the example with [both offsets at zero](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D) and then with [both offsets at one](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A1%2C%22virtualShares%22%3A1%2C%22withdraw%22%3A10%2C%22owned%22%3A3%7D). In each case the vault has 1,000 asset units and 300 issued shares. The owner requests 10 asset units and holds three shares. Adding one to each total changes the required shares from three to four, even though the downward conversion still returns three. For comparison, [request 11 asset units with zero offsets](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/#inputs=%7B%22assets%22%3A1000%2C%22shares%22%3A300%2C%22virtualAssets%22%3A0%2C%22virtualShares%22%3A0%2C%22withdraw%22%3A11%2C%22owned%22%3A3%7D) to see the same shortfall from changing just the withdrawal amount.
+
+### Preview the HTML and Markdown together
+
+Run these commands in this directory with Node.js 24 and curl. They create local files only. The script checks both input files against the reviewed snapshots and requires a new output directory. If either page has changed, review the new version and apply the edits to its source.
+
+```sh
+work=$(mktemp -d)
+url=https://www.btcmox.com/erc4626-withdraw-rounding-calculator/
+curl -fsS "$url" -o "$work/index.html"
+curl -fsS "${url}index.md" -o "$work/index.md"
+node propose-page.mjs "$work" "$work/preview"
+BTCMOX_PAGE_DIR="$work" node --test model.test.mjs page.test.mjs
+```
+
+The two files in `$work/preview` use the site's existing assets. Preview them at the calculator path in a staging build. If the site generates these files, carry the edits into the generator so they survive a rebuild. Check the visible date, both links and the two offset results on the public page after release.
+
 ## Revision history
+
+- **29 December 2026 · Page proposal.** Added the example, dated HTML and Markdown edits, and [checks for both formats](page.test.mjs).
 
 - **29 December 2026 · v1.1.** Added the public import chain, observed HTTP dates and a direct comparison using the deployed module.
 
