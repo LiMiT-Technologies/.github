@@ -1,0 +1,67 @@
+# How many shares does an ERC-4626 withdrawal require?
+
+**LiMiT Technologies · Reference model v1 · 29 December 2026**
+
+In a vault with 1,000 asset units, 300 share units and no offsets or fees, an owner with three shares can cover a withdrawal of 10 asset units. A request for 11 needs four shares. A generic conversion rounds both requests down to three shares, so it misses the shortfall.
+
+[Source](model.mjs) · [Browser observations](observed.json) · [Tests](model.test.mjs) · [OpenZeppelin comparison](compare.mjs)
+
+This is a separately written implementation of the formulas published by the [BTCMox withdrawal calculator](https://www.btcmox.com/erc4626-withdraw-rounding-calculator/). LiMiT operates BTCMox. The version and date above identify this example. We have not verified the deployed site's build date or established that its source is identical to this module.
+
+## Try it locally
+
+Use Node.js 24 from this directory. The model and tests need no packages or network access.
+
+```sh
+node --test model.test.mjs
+node --input-type=module <<'JS'
+import { calculate } from './model.mjs';
+const state = { assets: 1000, shares: 300, virtualAssets: 0, virtualShares: 0, owned: 3 };
+for (const withdraw of [10, 11]) console.log(withdraw, calculate({ ...state, withdraw }));
+JS
+```
+
+All inputs use indivisible units. The [public schema](https://www.btcmox.com/api/v1/research/tools/erc4626-withdraw-rounding-calculator) specifies six integers between zero and one trillion. The model rejects a withdrawal above actual assets, ownership above issued shares and ratios with either adjusted total equal to zero. It uses BigInt for products and division.
+
+## Reading the results
+
+Keep the same vault state for all three quotes. Let A and S be the asset and share totals after adding their respective virtual amounts. For a request of W assets and a balance of B shares, the model computes the following quantities.
+
+| Field | Calculation | Unit |
+| --- | --- | --- |
+| withdrawShares | W × S ÷ A rounded up | Shares required for the exact withdrawal |
+| convertedShares | W × S ÷ A rounded down | Shares from a generic conversion |
+| redeemAssets | B × A ÷ S rounded down and capped at actual assets | Asset units modeled for the owner's balance |
+| covered | B is at least withdrawShares | Balance check only |
+
+The cap is a BTCMox display convention. Real vaults may charge fees or impose account limits, queues or liquidity restrictions. Check the relevant preview and maximum methods on the actual vault. The balance check alone cannot establish that a transaction will succeed.
+
+## How OpenZeppelin changes the example
+
+[OpenZeppelin Contracts 5.4.0](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.4.0/contracts/token/ERC20/extensions/ERC4626.sol#L225-L234) adds one virtual asset and 10 raised to the decimals offset in virtual shares. The default decimals offset of zero therefore adds **one share**. To reproduce an adjusted ratio of 1,000 to 300 under those defaults, use 999 actual asset units and 299 issued share units.
+
+These four scenarios were entered on BTCMox on 29 December 2026. Each uses three owned shares. Each row represents a separate calculation.
+
+| Actual assets / shares | Virtual assets / shares | Requested assets | Shares required | Conversion | Redeemable assets |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1,000 / 300 | 0 / 0 | 10 | 3 | 3 | 10 |
+| 1,000 / 300 | 0 / 0 | 11 | 4 | 3 | 10 |
+| 1,000 / 300 | 1 / 1 | 10 | 4 | 3 | 9 |
+| 999 / 299 | 1 / 1 | 11 | 4 | 3 | 10 |
+
+The fifth [recorded case](observed.json) tests a remainder of one at the top of the input range. All 20 captured output values matched the reference model. The observations are a dated sample, with digit separators removed. The offline tests replay them without contacting BTCMox.
+
+## Reproduce the contract comparison
+
+In a disposable copy of this directory, install the pinned packages and run the comparison.
+
+```sh
+npm install --ignore-scripts --no-save --no-audit --no-fund @openzeppelin/contracts@5.4.0 solc@0.8.30 @ethereumjs/vm@10.2.0 ethers@6.18.0
+node compare.mjs
+```
+
+The script compiles a test vault, sets synthetic totals and evaluates the inherited [previewWithdraw, convertToShares and previewRedeem methods](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.4.0/contracts/token/ERC20/extensions/ERC4626.sol#L121-L168) in a local virtual machine. Ten sets of inputs at decimals offsets 0, 1 and 3 produced 90 matching values. This checks the reference arithmetic on the shared set of inputs. It does not audit the deployed website, simulate live transfers or cover fee overrides.
+
+## Revision history
+
+- **29 December 2026 · v1.** Published the integer model, five browser cases, boundary tests and a comparison with OpenZeppelin Contracts 5.4.0. See the [ERC-4626 specification](https://eips.ethereum.org/EIPS/eip-4626#security-considerations) for rounding guidance.
