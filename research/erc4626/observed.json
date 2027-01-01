@@ -1,0 +1,22 @@
+[
+  {
+    "input": { "assets": 1000, "shares": 300, "virtualAssets": 0, "virtualShares": 0, "withdraw": 10, "owned": 3 },
+    "display": { "withdrawShares": "3", "convertedShares": "3", "extraShares": "0", "redeemAssets": "10" }
+  },
+  {
+    "input": { "assets": 1000, "shares": 300, "virtualAssets": 0, "virtualShares": 0, "withdraw": 11, "owned": 3 },
+    "display": { "withdrawShares": "4", "convertedShares": "3", "extraShares": "1", "redeemAssets": "10" }
+  },
+  {
+    "input": { "assets": 1000, "shares": 300, "virtualAssets": 1, "virtualShares": 1, "withdraw": 10, "owned": 3 },
+    "display": { "withdrawShares": "4", "convertedShares": "3", "extraShares": "1", "redeemAssets": "9" }
+  },
+  {
+    "input": { "assets": 999, "shares": 299, "virtualAssets": 1, "virtualShares": 1, "withdraw": 11, "owned": 3 },
+    "display": { "withdrawShares": "4", "convertedShares": "3", "extraShares": "1", "redeemAssets": "10" }
+  },
+  {
+    "input": { "assets": 1000000000000, "shares": 999999999999, "virtualAssets": 0, "virtualShares": 0, "withdraw": 999999999999, "owned": 3 },
+    "display": { "withdrawShares": "999999999999", "convertedShares": "999999999998", "extraShares": "1", "redeemAssets": "3" }
+  }
+]

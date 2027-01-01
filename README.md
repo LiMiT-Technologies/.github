@@ -16,6 +16,7 @@ LiMiT builds web applications, business software, online stores and data service
 | Find broken documentation paths | [Markdown Path Check](https://github.com/viorelbrisc/markdown-path-check) |
 | Diagnose missing replies in an AI integration | [RPC Trace Check](https://github.com/LiMiT-Technologies/rpc-trace-check) |
 | Check exported pages for usability issues | [HTML Preflight](https://github.com/LiMiT-Technologies/html-preflight) · [Romanian example](https://github.com/LiMiT-Technologies/html-preflight/blob/main/examples/ro.html) |
+| Check ERC-4626 withdrawal rounding | [BTCMox reference model, browser cases and OpenZeppelin comparison](research/erc4626/) |
 | Check a public energy dataset | [Elek developer documentation](https://www.elek.ro/dezvoltatori/) |
 | Find USDC on Base in a wallet or app | [Connect to Bitpont](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Try a public market lookup](AGENT-LAB.md#find-usdc-on-base-with-bitpont) · [Configure a widget](https://www.bitpont.com/developers/widgets/) |
 | Test an agent or compare two tool catalogues | [Agent integration lab](AGENT-LAB.md) · [Examples](examples/) |
